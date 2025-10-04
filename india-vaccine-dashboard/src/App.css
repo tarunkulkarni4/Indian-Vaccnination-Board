@@ -1,0 +1,118 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Map and dashboard styles */
+.map-wrap {
+  position: relative;
+}
+.map-svg {
+  width: 100%;
+  height: 420px; /* reduced size */
+  max-width: 760px; /* compact on large screens */
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+  border-radius: 8px;
+  overflow: visible;
+}
+
+
+.map-wrap { position: relative }
+.state-group path {
+  cursor: pointer;
+  opacity: 0.98;
+  transition: transform 140ms ease, filter 120ms ease, opacity 120ms ease;
+}
+.state-group:hover path {
+  transform: translateY(-3px) scale(1.01);
+  filter: drop-shadow(0 6px 12px rgba(2, 48, 71, 0.12));
+}
+
+/* make the small label inside the rect ignore mouse events so the parent group gets the hover */
+.state-group text { pointer-events: none; font-weight: 700 }
+
+.legend {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.legend-bar { flex: 1; display:flex; align-items:center; }
+.legend-labels { display:flex; justify-content:space-between; width:200px; font-size:12px; color:#475569 }
+
+.map-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(2, 48, 71, 0.95);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(2, 48, 71, 0.18);
+  z-index: 9999;
+}
+
+/* container used for injected remote SVG */
+.svg-container svg { width: 100%; height: 100%; display: block }
+.state-hovered { filter: drop-shadow(0 8px 18px rgba(255,183,3,0.28)); opacity: 1 !important }
+
+/* Chart tweaks */
+.recharts-wrapper { width:100% }
+
+@media (max-width: 900px) {
+  .map-svg { height: 420px }
+}
+
+/* small persistent details box shown when hovering a state */
+.map-details {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #ffffffee;
+  border: 1px solid rgba(2,48,71,0.06);
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(2,48,71,0.06);
+  font-size: 13px;
+  color: #04293A;
+  min-width: 180px;
+}
+.map-details strong { display:block; margin-bottom:6px }
